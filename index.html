@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainman Space Shooter - Enhanced</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- Start Screen -->
+        <div class="start-screen" id="startScreen">
+            <div class="game-title">🚀 RAINMAN SPACE SHOOTER 🚀</div>
+            
+            <button class="start-button" id="startButton">START GAME</button>
+            <button class="achievements-button" id="achievementsButton">🏆 ACHIEVEMENTS</button>
+
+            <div class="power-up-guide">
+                 <div class="power-up-item">
+                    <div class="power-up-icon-preview" style="background: #ffcc00; color: black;">💥</div>
+                    <div>
+                        <strong>EMP Blast</strong><br>
+                        <small>Destroys all enemies on screen</small>
+                    </div>
+                </div>
+                <div class="power-up-item">
+                    <div class="power-up-icon-preview" style="background: #0099ff; color: white;">🛡️</div>
+                    <div>
+                        <strong>Invincibility</strong><br>
+                        <small>Destroy enemies on contact</small>
+                    </div>
+                </div>
+                <div class="power-up-item">
+                    <div class="power-up-icon-preview" style="background: #ff6600; color: white;">⚡</div>
+                    <div>
+                        <strong>Rapid Fire</strong><br>
+                        <small>Triple shot spread</small>
+                    </div>
+                </div>
+                <div class="power-up-item">
+                    <div class="power-up-icon-preview" style="background: #9966ff; color: white;">👥</div>
+                    <div>
+                        <strong>Enhanced Doppelganger</strong><br>
+                        <small>Mirror ship + shield</small>
+                    </div>
+                </div>
+                <div class="power-up-item">
+                    <div class="power-up-icon-preview" style="background: #ffff00; color: black;">🎯</div>
+                    <div>
+                        <strong>Ammo Boost</strong><br>
+                        <small>Unlimited ammo burst</small>
+                    </div>
+                </div>
+                <div class="power-up-item">
+                    <div class="power-up-icon-preview" style="background: #66ffff; color: black;">👻</div>
+                    <div>
+                        <strong>Enhanced Invisibility</strong><br>
+                        <small>Phase through enemies</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements Panel -->
+        <div class="achievements-panel" id="achievementsPanel">
+            <div class="achievements-header">
+                <h2>🏆 Achievements</h2>
+                <button id="closeAchievementsButton">&times;</button>
+            </div>
+            <div class="achievements-list" id="achievementsList">
+                <!-- Achievements will be populated by JS -->
+            </div>
+        </div>
+        
+        <!-- UI Overlay -->
+        <div class="ui-overlay">
+            <div class="boss-health-bar" id="bossHealthBar">
+                <div class="boss-health-fill" id="bossHealthFill"></div>
+                <div class="boss-name"></div>
+            </div>
+
+            <div class="game-stats">
+                <div>Score: <span id="score">0</span></div>
+                <div>Level: <span id="level">1</span></div>
+                <div>XP: <span id="xp">0</span>/<span id="xpNext">100</span></div>
+            </div>
+
+            <div class="combo-counter" id="comboCounter">
+                COMBO: <span>0</span>x
+            </div>
+            
+            <div class="health-bar">
+                <div class="health-fill" id="healthFill"></div>
+            </div>
+            
+            <div class="ammo-counter">
+                Ammo: <span id="ammo">∞</span>
+            </div>
+            
+            <div class="power-up-indicators" id="powerUpIndicators"></div>
+            
+            <div class="game-over" id="gameOver">
+                <div>GAME OVER</div>
+                <div style="font-size: 18px; margin-top: 10px;">Press SPACE to restart</div>
+            </div>
+            
+            <div class="level-up" id="levelUp">
+                <div>LEVEL UP!</div>
+                <div style="font-size: 18px; margin-top: 10px;">Health Increased!</div>
+            </div>
+
+            <!-- Achievement Unlocked Notification -->
+            <div class="achievement-notification" id="achievementNotification">
+                <div class="achievement-notification-title"></div>
+                <div class="achievement-notification-description"></div>
+            </div>
+        </div>
+        
+        <div class="mobile-controls" id="mobileControls">
+            <div class="control-pad">
+                <div class="control-stick" id="moveStick">
+                    <span>MOVE</span>
+                </div>
+                <div class="control-arrows arrow-up">▲</div>
+                <div class="control-arrows arrow-down">▼</div>
+                <div class="control-arrows arrow-left">◄</div>
+                <div class="control-arrows arrow-right">►</div>
+            </div>
+            
+            <div class="fire-button" id="fireButton">FIRE</div>
+        </div>
+        
+        <div class="controls-info">
+            ARROW KEYS or WASD to move • SPACEBAR to shoot • P to pause
+        </div>
+    </div>
+
+    <script src="js/spaceObject.js"></script>
+    <script src="js/particle.js"></script>
+    <script src="js/powerup.js"></script>
+    <script src="js/bullet.js"></script>
+    <script src="js/enemy.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/boss.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
